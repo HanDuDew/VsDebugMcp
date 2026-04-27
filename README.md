@@ -128,6 +128,13 @@ Given that MCP tool calls are relatively low-frequency, the overhead is negligib
 - **UI Integration**: Add a Visual Studio tool window for monitoring MCP server status and logs.
 - **Advanced Inspection**: Add support for listing locals, watches, and autos.
 
+## Project Structure
+
+- `vsix/`: Visual Studio extension source code (Main working implementation).
+- `python/`: Python MCP server implementation.
+- `csharp/`: **Experimental/Unused**. This contains a standalone bridge implementation that is not currently functional. We welcome contributions from anyone who can help make this standalone executable approach work as an alternative to the VSIX.
+- `docs/plans/`: Historical implementation plans (ignored by git).
+
 ## Special Thanks
 
 Special thanks to **OpenAI Codex / GPT5.5** and **Google Gemini** for their extensive assistance in the architectural design, implementation, and documentation of this project.
