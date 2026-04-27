@@ -1,0 +1,16 @@
+{
+  "bridge": {
+    "request_timeout_seconds": 10,
+    "pipe_name": "vs-debug-mcp"
+  },
+  "policy": {
+    "blocked_process_names": [
+      "lsass.exe",
+      "csrss.exe",
+      "wininit.exe",
+      "services.exe"
+    ],
+    "allowed_process_names": [],
+    "require_existing_breakpoint_files": true
+  }
+}
