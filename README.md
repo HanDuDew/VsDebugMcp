@@ -23,6 +23,24 @@ AI Agent -> Python MCP Server (FastMCP) -> Named Pipe -> VSIX Extension (inside 
 
 ## Installation & Setup
 
+### 🚀 Quick Start (Recommended)
+If you don't want to build the extension yourself:
+1. Download the latest `.vsix` file from the [Releases](https://github.com/HanDuDew/VsDebugMcp/releases) page on GitHub.
+2. Double-click the `.vsix` file to install it into Visual Studio 2022.
+3. Skip to [Step 2: Python Setup](#2-python-setup).
+
+---
+
+### Building from Source
+Follow these steps if you want to modify the extension or build it yourself.
+
+### 0. Prerequisites: Visual Studio SDK
+To build the VSIX extension, you must have the **Visual Studio extension development** workload installed.
+1. Open the **Visual Studio Installer**.
+2. Click **Modify** on your Visual Studio 2022 installation.
+3. In the **Workloads** tab, find the **Other Toolsets** section and check **Visual Studio extension development**.
+4. Click **Modify** to download and install the required library.
+
 ### 1. Build and Install VSIX
 Build the extension and install the resulting `.vsix` file, or run it in the Experimental Instance.
 
@@ -49,6 +67,7 @@ uv run vs-debugger
 
 ### MCP Configuration
 Example for Claude Desktop or other MCP clients:
+**Please change the `cwd` to the root directory of this project on your local machine.**
 
 ```json
 {
