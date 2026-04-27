@@ -1,6 +1,6 @@
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
   <Metadata>
-    <Identity Id="VsDebugMcpExtension.8f97149e-64db-4d2d-9012-3f8a606f6d33" Version="0.1.1" Language="en-US" Publisher="Local" />
+    <Identity Id="VsDebugMcpExtension.8f97149e-64db-4d2d-9012-3f8a606f6d33" Version="0.1.1" Language="en-US" Publisher="Han Du" />
     <DisplayName>VS Debug MCP</DisplayName>
     <Description xml:space="preserve">Local named-pipe debugger command server for MCP clients.</Description>
   </Metadata>

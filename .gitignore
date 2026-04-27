@@ -1,9 +1,35 @@
-.venv/
-__pycache__/
-*.py[cod]
-
+# Visual Studio
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
 bin/
 obj/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.pdb
+*.exe
+*.dll
 
-.vs/
-.vscode/
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.env
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Project Specific
+csharp/
+docs/plans/
+
+# Others
+.DS_Store
+Thumbs.db
