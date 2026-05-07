@@ -221,14 +221,25 @@ internal sealed class VsDebuggerService
 
     private static object StatusFromDte(DTE2 dte)
     {
+        string debuggerMode = GetDebuggerModeName(dte);
+        object? activeFrame = debuggerMode == "break"
+            ? SafeGet(() => StackFrameInfo(dte.Debugger.CurrentStackFrame, 0), null)
+            : null;
+        object? breakpoint = debuggerMode == "break"
+            ? SafeGet(() => MatchingBreakpointInfo(dte), null)
+            : null;
+
         return new
         {
             connected = true,
             version = dte.Version,
             solution = dte.Solution?.FullName ?? "",
-            debugger_mode = GetDebuggerModeName(dte),
+            debugger_mode = debuggerMode,
             breakpoint_count = dte.Debugger.Breakpoints.Count,
-            active_process = SafeGet(() => ProcessInfo(dte.Debugger.CurrentProcess, true), null)
+            active_process = SafeGet(() => ProcessInfo(dte.Debugger.CurrentProcess, true), null),
+            active_frame = activeFrame,
+            break_reason = activeFrame is null ? null : breakpoint is null ? "break" : "breakpoint",
+            breakpoint
         };
     }
 
@@ -274,7 +285,56 @@ internal sealed class VsDebuggerService
         };
     }
 
+    private static object? MatchingBreakpointInfo(DTE2 dte)
+    {
+        StackFrame2? frame = dte.Debugger.CurrentStackFrame as StackFrame2;
+        if (frame is null)
+        {
+            return null;
+        }
+
+        string activeFile = NormalizePath(SafeGet(() => frame.FileName, "") ?? "");
+        int activeLine = SafeGet(() => checked((int)frame.LineNumber), 0);
+        if (string.IsNullOrWhiteSpace(activeFile) || activeLine <= 0)
+        {
+            return null;
+        }
+
+        int index = 1;
+        foreach (Breakpoint breakpoint in dte.Debugger.Breakpoints)
+        {
+            string breakpointFile = NormalizePath(SafeGet(() => breakpoint.File, "") ?? "");
+            if (breakpoint.Enabled
+                && breakpoint.FileLine == activeLine
+                && string.Equals(breakpointFile, activeFile, StringComparison.OrdinalIgnoreCase))
+            {
+                return BreakpointInfo(breakpoint, index);
+            }
+
+            index++;
+        }
+
+        return null;
+    }
+
     private static string GetProcessName(Process process) => Path.GetFileName(process.Name);
+
+    private static string NormalizePath(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            return "";
+        }
+
+        try
+        {
+            return Path.GetFullPath(path);
+        }
+        catch
+        {
+            return path;
+        }
+    }
 
     private static string GetDebuggerModeName(DTE2 dte)
     {
